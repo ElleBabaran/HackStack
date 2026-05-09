@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>HackStack OS</title>
+  <script src='https://cdn.tailwindcss.com'></script>
+  <script src='https://unpkg.com/react@18/umd/react.production.min.js'></script>
+  <script src='https://unpkg.com/react-dom@18/umd/react-dom.production.min.js'></script>
+  <script src='https://unpkg.com/framer-motion@10.12.16/dist/framer-motion.js'></script>
+  <script src='https://unpkg.com/@babel/standalone/babel.min.js'></script>
+  <style>
+    body { background-color: #09090b; color: white; font-family: system-ui, sans-serif; overflow: hidden; }
+    .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+    .lucide { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  </style>
+</head>
+<body>
+  <div id='root'></div>
+  <script type='text/babel'>
+    const { useState, useEffect } = React;
+    const { motion, AnimatePresence } = window.Motion;
+
+    const App = () => {
+      const [messages, setMessages] = useState([]);
+      
+      useEffect(() => {
+        const msgs = [
+          { a: 'Product Strategist', t: 'Add AI Voice interface for empathy.', c: 'text-blue-400' },
+          { a: 'Deadline Planner', t: 'Voice APIs have high latency. 75% risk of failure.', c: 'text-red-400' },
+          { a: 'Orchestrator', t: 'DECISION: Cut voice feature. Pivot to streaming text.', c: 'text-yellow-400', final: true }
+        ];
+        let i = 0;
+        const interval = setInterval(() => {
+          if(i < msgs.length) { setMessages(prev => [...prev, msgs[i]]); i++; }
+        }, 1500);
+        return () => clearInterval(interval);
+      }, []);
+
+      return (
+        <div className='h-screen flex p-4 gap-4'>
+          <div className='w-64 glass rounded-xl p-4 flex flex-col gap-4'>
+            <h1 className='text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400'>HackStack</h1>
+            <button className='w-full text-left p-3 glass rounded-lg text-sm bg-blue-500/20 border-blue-500/50'>Mission Control</button>
+            <button className='w-full text-left p-3 glass rounded-lg text-sm text-white/50'>Agent Matrix</button>
+            <button className='w-full text-left p-3 glass rounded-lg text-sm text-white/50'>Debate Room</button>
+            <div className='mt-auto p-3 glass rounded-lg'>
+              <p className='text-xs text-white/50 uppercase'>Time Remaining</p>
+              <p className='text-2xl font-mono text-emerald-400'>14:23:45</p>
+            </div>
+          </div>
+          <div className='flex-1 flex flex-col gap-4'>
+            <div className='h-1/2 flex gap-4'>
+              <div className='flex-1 glass rounded-xl p-6 relative overflow-hidden'>
+                <h3 className='font-bold mb-4 flex items-center gap-2'><svg className='lucide text-emerald-400'><path d='M22 12h-4l-3 9L9 3l-3 9H2'/></svg> Active Debate: Scope Cut</h3>
+                <div className='space-y-4'>
+                  <AnimatePresence>
+                    {messages.map((m, idx) => (
+                      <motion.div key={idx} initial={{opacity:0, y:10}} animate={{opacity:1, y:0}} className={'p-3 rounded-lg border border-white/10 ' + (m.final ? 'bg-yellow-500/20' : 'glass')}>
+                        <p className={'text-xs font-bold mb-1 ' + m.c}>{m.a}</p>
+                        <p className='text-sm'>{m.t}</p>
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
+                </div>
+              </div>
+              <div className='w-1/3 glass rounded-xl p-6 flex flex-col items-center justify-center'>
+                <p className='text-xs text-white/50 uppercase mb-2'>Azure Scale Simulator</p>
+                <motion.div animate={{scale:[1,1.1,1]}} transition={{repeat:Infinity, duration:2}} className='text-5xl font-mono font-bold text-blue-400'>4 Nodes</motion.div>
+                <p className='text-sm text-green-400 mt-4'>Latency: 45ms</p>
+              </div>
+            </div>
+            <div className='h-1/2 glass rounded-xl p-6 relative flex items-center justify-center'>
+                <p className='absolute top-4 left-4 text-xs font-bold text-white/50 uppercase'>Multi-Agent Execution Flow</p>
+                <motion.div animate={{rotate:360}} transition={{repeat:Infinity, duration:20, ease:'linear'}} className='relative w-64 h-64'>
+                  <div className='absolute inset-0 rounded-full border border-white/10'></div>
+                  <div className='absolute top-0 left-1/2 -ml-6 -mt-6 w-12 h-12 glass rounded-full flex items-center justify-center text-blue-400 shadow-[0_0_15px_#60a5fa]'><svg className='lucide'><path d='M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z'/></svg></div>
+                  <div className='absolute bottom-4 right-0 w-12 h-12 glass rounded-full flex items-center justify-center text-yellow-400 shadow-[0_0_15px_#facc15]'><svg className='lucide'><path d='M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'/></svg></div>
+                  <div className='absolute bottom-4 left-0 w-12 h-12 glass rounded-full flex items-center justify-center text-emerald-400 shadow-[0_0_15px_#34d399]'><svg className='lucide'><path d='M2 12h4l2-9 5 18 2-9h5'/></svg></div>
+                </motion.div>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
